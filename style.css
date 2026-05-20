@@ -1,0 +1,43 @@
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Nav Link Hover effect original style */
+.nav-link {
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #3b82f6; /* Warna aksen biru awal */
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Light Mode Override (Clean Classic Grid) */
+body:not(.dark) {
+    background-color: #f8fafc;
+    color: #334155;
+}
+body:not(.dark) .bg-darkCard {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: #e2e8f0;
+    color: #334155;
+}
+body:not(.dark) .text-slate-400 { color: #64748b; }
+body:not(.dark) .text-white { color: #0f172a; }
+body:not(.dark) input, body:not(.dark) textarea {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+body:not(.dark) header {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: #e2e8f0;
+}

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitaro Rhama | Portfolio</title>
+    <meta name="description" content="Portfolio profesional Kitaro Rhama - Electrical Engineering & Developer.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f172a', /* Kembali ke Slate Dark Navy awal */
+                        darkCard: 'rgba(30, 41, 59, 0.7)',
+                        accentColor: '#3b82f6', /* Aksen Biru Elegan Spt Awal */
+                        accentHover: '#2563eb'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-darkBg text-slate-200 font-['Inter'] overflow-x-hidden dark">
+
+    <!-- Preloader Elegan -->
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-[#0f172a] flex flex-col justify-center items-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Background Particles -->
+    <div id="particles-js" class="fixed inset-0 z-0 pointer-events-none"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-accentColor z-[1000] w-0 transition-all duration-100">
+    </div>
+
+    <!-- Sticky Header -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-slate-800 bg-darkBg/70">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-['Poppins'] font-bold text-xl tracking-wide text-white">
+                KITARO<span class="text-accentColor">.</span>
+            </a>
+
+            <!-- Filtered Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm tracking-wide">
+                <a href="#hero" class="nav-link text-slate-300 hover:text-white transition">Home</a>
+                <a href="#about" class="nav-link text-slate-300 hover:text-white transition">About Me</a>
+                <a href="#experience" class="nav-link text-slate-300 hover:text-white transition">Timeline</a>
+                <a href="#projects" class="nav-link text-slate-300 hover:text-white transition">Project Ongoing</a>
+                <a href="#services" class="nav-link text-slate-300 hover:text-white transition">Services</a>
+                <a href="#contact" class="nav-link text-slate-300 hover:text-white transition">Get In Touch</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <button id="theme-toggle" class="text-slate-400 hover:text-white transition text-lg">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="flex items-center space-x-4 md:hidden">
+                <button id="mobile-theme-toggle" class="text-slate-400 hover:text-white text-lg">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="hamburger" class="text-slate-200 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu"
+            class="fixed inset-y-0 right-0 w-64 bg-slate-900/95 backdrop-blur-xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out border-l border-slate-800 flex flex-col justify-between p-8">
+            <div>
+                <div class="flex justify-end mb-8">
+                    <button id="close-menu" class="text-slate-400 hover:text-white"><i
+                            class="fas fa-times text-2xl"></i></button>
+                </div>
+                <nav class="flex flex-col space-y-6 text-base font-medium">
+                    <a href="#hero" class="mobile-nav-link text-slate-300 hover:text-white">Home</a>
+                    <a href="#about" class="mobile-nav-link text-slate-300 hover:text-white">About Me</a>
+                    <a href="#experience" class="mobile-nav-link text-slate-300 hover:text-white">Timeline</a>
+                    <a href="#projects" class="mobile-nav-link text-slate-300 hover:text-white">Project Ongoing</a>
+                    <a href="#services" class="mobile-nav-link text-slate-300 hover:text-white">Services</a>
+                    <a href="#contact" class="mobile-nav-link text-slate-300 hover:text-white">Get In Touch</a>
+                </nav>
+            </div>
+            <div class="text-center text-xs text-slate-500">© 2026 Kitaro Rhama</div>
+        </div>
+    </header>
+
+    <!-- 1. Focused Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10 w-full">
+            <h1 class="text-5xl sm:text-7xl font-bold font-['Poppins'] tracking-tight text-white mb-4"
+                data-aos="zoom-in">
+                Kitaro Rhama
+            </h1>
+            <div class="h-1 w-16 bg-accentColor mx-auto mb-8 rounded-full"></div>
+            <div class="flex justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
+                <a href="#about"
+                    class="bg-accentColor hover:bg-accentHover text-white font-medium px-8 py-2.5 rounded-lg transition duration-300 text-sm shadow-lg shadow-accentColor/20">
+                    Explore Profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section id="about" class="py-24 relative z-10 max-w-7xl mx-auto px-6 border-t border-slate-800/60">
+        <div class="text-center max-w-xl mx-auto mb-16" data-aos="fade-up">
+            <p class="text-xs uppercase tracking-widest text-accentColor font-semibold mb-2">01 // Identity</p>
+            <h2 class="text-3xl font-bold font-['Poppins'] text-white">About Me</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 flex justify-center relative" data-aos="fade-right">
+                <div
+                    class="relative w-48 h-48 sm:w-64 sm:h-64 rounded-2xl overflow-hidden p-1 bg-slate-800 shadow-xl border border-slate-700">
+                    <div class="w-full h-full rounded-xl bg-slate-950 flex items-center justify-center overflow-hidden">
+                        <i class="fas fa-user-tie text-5xl sm:text-7xl text-slate-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6" data-aos="fade-left">
+                <div class="p-8 rounded-2xl bg-darkCard border border-slate-800/80 backdrop-blur-md shadow-xl">
+                    <h3 class="text-xl font-semibold mb-4 font-['Poppins'] text-white">Engineering & Software Integrity
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Saya mengintegrasikan fondasi kuat dari ilmu sistem kontrol perangkat keras elektronika dengan
+                        arsitektur software modern. Berfokus memecahkan masalah praktis melalui riset teknologi energi
+                        terbarukan terapan, otomatisasi berbasis sensor, serta penyusunan visual antarmuka ramah
+                        pengguna yang fungsional.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 border-t border-slate-800 pt-6 text-xs">
+                        <div>
+                            <span
+                                class="text-accentColor block font-semibold mb-1 uppercase tracking-wider">Institution</span>
+                            <strong class="text-slate-200 text-sm font-medium">UNIPMA Madiun</strong>
+                        </div>
+                        <div>
+                            <span class="text-accentColor block font-semibold mb-1 uppercase tracking-wider">Core
+                                Focus</span>
+                            <strong class="text-slate-200 text-sm font-medium">Electrical Engineering Education</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Timeline Section -->
+    <section id="experience" class="py-24 relative z-10 bg-slate-900/40 border-t border-slate-800/60">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center max-w-xl mx-auto mb-16" data-aos="fade-up">
+                <p class="text-xs uppercase tracking-widest text-accentColor font-semibold mb-2">02 // Journey</p>
+                <h2 class="text-3xl font-bold font-['Poppins'] text-white">Timeline</h2>
+            </div>
+
+            <div class="relative border-l border-slate-700 ml-4 md:ml-32 space-y-12">
+                <!-- Node 1 -->
+                <div class="relative timeline-item" data-aos="fade-up">
+                    <div
+                        class="absolute -left-[17px] top-1 w-8 h-8 rounded-full bg-slate-900 border-2 border-accentColor flex items-center justify-center text-accentColor z-10 text-xs shadow-md">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="md:absolute md:-left-36 md:top-1.5 text-xs font-semibold text-slate-400 tracking-wider">
+                        2026 - PRESENT</div>
+                    <div class="ml-10 p-6 rounded-xl bg-darkCard border border-slate-800/80 shadow-lg">
+                        <h4 class="text-lg font-semibold text-white font-['Poppins']">Pendidikan Teknik Elektro</h4>
+                        <p class="text-xs text-accentColor mb-2 font-medium">Universitas PGRI Madiun (UNIPMA)</p>
+                        <p class="text-slate-400 text-xs leading-relaxed">Fokus riset akademis pada pengembangan
+                            instrumen mikrokontroler, simulasi sirkuit DC daya rendah, konversi energi, dan pengerjaan
+                            modul edukasi kelistrikan dasar.</p>
+                    </div>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="relative timeline-item" data-aos="fade-up">
+                    <div
+                        class="absolute -left-[17px] top-1 w-8 h-8 rounded-full bg-slate-900 border-2 border-accentColor flex items-center justify-center text-accentColor z-10 text-xs shadow-md">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="md:absolute md:-left-36 md:top-1.5 text-xs font-semibold text-slate-400 tracking-wider">
+                        2025 -- Graduate</div>
+                    <div class="ml-10 p-6 rounded-xl bg-darkCard border border-slate-800/80 shadow-lg">
+                        <h4 class="text-lg font-semibold text-white font-['Poppins']">Teknik Elektro</h4>
+                        <p class="text-xs text-accentColor mb-2 font-medium">SMK Negeri 1 Ngawi</p>
+                    </div>
+                </div>
+                <!-- Node 3-->
+                <div class="relative timeline-item" data-aos="fade-up">
+                    <div
+                        class="absolute -left-[17px] top-1 w-8 h-8 rounded-full bg-slate-900 border-2 border-accentColor flex items-center justify-center text-accentColor z-10 text-xs shadow-md">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="md:absolute md:-left-36 md:top-1.5 text-xs font-semibold text-slate-400 tracking-wider">
+                        2022 -- Graduate</div>
+                    <div class="ml-10 p-6 rounded-xl bg-darkCard border border-slate-800/80 shadow-lg">
+                        <h4 class="text-lg font-semibold text-white font-['Poppins']">SMP Negeri 4 Ngawi</h4>
+                    </div>
+                </div>
+                <!-- Node 4 -->
+                <div class="relative timeline-item" data-aos="fade-up">
+                    <div
+                        class="absolute -left-[17px] top-1 w-8 h-8 rounded-full bg-slate-900 border-2 border-accentColor flex items-center justify-center text-accentColor z-10 text-xs shadow-md">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="md:absolute md:-left-36 md:top-1.5 text-xs font-semibold text-slate-400 tracking-wider">
+                        2019 -- Graduate</div>
+                    <div class="ml-10 p-6 rounded-xl bg-darkCard border border-slate-800/80 shadow-lg">
+                        <h4 class="text-lg font-semibold text-white font-['Poppins']">SD Negeri 2 Ngawi</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Project Ongoing Section -->
+    <section id="projects" class="py-24 relative z-10 max-w-7xl mx-auto px-6 border-t border-slate-800/60">
+        <div class="text-center max-w-xl mx-auto mb-16" data-aos="fade-up">
+            <p class="text-xs uppercase tracking-widest text-accentColor font-semibold mb-2">03 // In Progress</p>
+            <h2 class="text-3xl font-bold font-['Poppins'] text-white">Project Ongoing</h2>
+        </div>
+
+        <!-- Grid disesuaikan menjadi 2 kolom karena ada 2 project -->
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+            <!-- Project Card 1: Smart Water Pump -->
+            <div class="bg-darkCard rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between shadow-lg hover:border-slate-700 transition"
+                data-aos="fade-up" data-aos-delay="100">
+                <div class="p-6 space-y-4 flex-grow">
+                    <div class="flex justify-between items-start">
+                        <span
+                            class="text-[10px] bg-slate-800 text-accentColor border border-slate-700 px-2.5 py-1 rounded-md font-semibold tracking-wider uppercase">Planning</span>
+                        <i class="fas fa-faucet-drip text-lg text-accentColor"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold font-['Poppins'] text-white">Smart Water Pump</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Sistem manajemen pompa air pintar terintegrasi otomatisasi sensor kontrol untuk efisiensi
+                        distribusi, monitoring volume, dan proteksi beban kelistrikan motor.
+                    </p>
+                </div>
+                <div class="p-6 pt-0">
+                    <!-- Progress Bar 0% -->
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-2">
+                        <div class="bg-accentColor h-full" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+                        <span>Progress</span>
+                        <span>0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Card 2: Smart Garden -->
+            <div class="bg-darkCard rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between shadow-lg hover:border-slate-700 transition"
+                data-aos="fade-up" data-aos-delay="200">
+                <div class="p-6 space-y-4 flex-grow">
+                    <div class="flex justify-between items-start">
+                        <span
+                            class="text-[10px] bg-slate-800 text-accentColor border border-slate-700 px-2.5 py-1 rounded-md font-semibold tracking-wider uppercase">Planning</span>
+                        <i class="fas fa-seedling text-lg text-accentColor"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold font-['Poppins'] text-white">Smart Garden</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Perancangan ekosistem taman pintar berbasis Internet of Things (IoT) untuk pembacaan kelembapan
+                        tanah, kendali penyiraman presisi, dan manajemen pencahayaan.
+                    </p>
+                </div>
+                <div class="p-6 pt-0">
+                    <!-- Progress Bar 0% -->
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-2">
+                        <div class="bg-accentColor h-full" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+                        <span>Progress</span>
+                        <span>0%</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Services Section -->
+    <section id="services" class="py-24 relative z-10 max-w-7xl mx-auto px-6 border-t border-slate-800/60">
+        <div class="text-center max-w-xl mx-auto mb-16" data-aos="fade-up">
+            <p class="text-xs uppercase tracking-widest text-accentColor font-semibold mb-2">04 // Capabilities</p>
+            <h2 class="text-3xl font-bold font-['Poppins'] text-white">Services</h2>
+        </div>
+
+        <div class="flex justify-center" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="p-6 rounded-2xl bg-darkCard border border-slate-800 shadow-md space-y-4" data-aos="fade-up"
+                data-aos-delay="400">
+                <div class="text-accentColor text-2xl"><i class="fas fa-network-wired"></i></div>
+                <h3 class="text-base font-semibold font-['Poppins'] text-white">Custom IoT Projects</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Sinkronisasi pembacaan sensor fisik perangkat keras,
+                    modul kelistrikan, dan mikrokontroler.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Get In Touch Section -->
+    <section id="contact" class="py-24 relative z-10 max-w-7xl mx-auto px-6 border-t border-slate-800/60">
+        <div class="text-center max-w-xl mx-auto mb-16" data-aos="fade-up">
+            <p class="text-xs uppercase tracking-widest text-accentColor font-semibold mb-2">05 // Contact</p>
+            <h2 class="text-3xl font-bold font-['Poppins'] text-white">Get In Touch</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12">
+            <!-- Form Card -->
+            <div class="lg:col-span-7 p-8 rounded-2xl bg-darkCard border border-slate-800/80 backdrop-blur-md shadow-xl"
+                data-aos="fade-right">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Your
+                                Name</label>
+                            <input type="text" required
+                                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentColor transition">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Email
+                                Address</label>
+                            <input type="email" required
+                                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentColor transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Message</label>
+                        <textarea rows="4" required
+                            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentColor transition"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-accentColor hover:bg-accentHover py-3 rounded-xl font-semibold text-sm tracking-wide text-white transition duration-300">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Meta Channels -->
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-6" data-aos="fade-left">
+                <div class="p-8 rounded-2xl bg-darkCard border border-slate-800 space-y-5 shadow-xl flex-grow">
+                    <h3 class="text-base font-semibold font-['Poppins'] text-white">Direct Channels</h3>
+                    <div class="space-y-4 text-xs text-slate-400">
+                        <div class="flex items-center space-x-3"><i
+                                class="fas fa-envelope text-accentColor text-sm w-5"></i><span>kitaro.rhama@student.unipma.ac.id</span>
+                        </div>
+                        <div class="flex items-center space-x-3"><i
+                                class="fas fa-map-marker-alt text-accentColor text-sm w-5"></i><span>Ngawi, Jawa Timur,
+                                Indonesia</span></div>
+                    </div>
+                    <div class="flex space-x-4 pt-4 border-t border-slate-800">
+                        <a href="#"
+                            class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center border border-slate-700 text-slate-400 hover:text-white transition"><i
+                                class="fab fa-github"></i></a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center border border-slate-700 text-slate-400 hover:text-white transition"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 relative z-10 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-slate-500">© 2026 <span class="font-semibold text-slate-400">KITARO RHAMA</span>. All
+                Rights Reserved.</p>
+            <button id="back-to-top"
+                class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs text-slate-400 hover:text-white transition">
+                <i class="fas fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Script Frameworks -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- Custom JS Document -->
+    <script src="script.js"></script>
+</body>
+
+</html>
